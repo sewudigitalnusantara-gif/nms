@@ -29,3 +29,8 @@ These references verify framework/version families and documented capabilities, 
 - ADR-009 PROPOSED: bounded pilot envelope, one worker/scheduler initially, remote console disabled; use CAPACITY_ASSESSMENT.md for assumptions and measured acceptance gates. No stack change.
 - ADR-010 PROPOSED: loopback development HTTP 8080 if free; preserve existing port 80. Prefer QEMU VM if virtualization and isolation review warrants it; do not alter container privileges.
 - ADR-011 PROPOSED: optical raw 7 days and hourly rollups 30 days for constrained pilot; verify size and recovery needs before implementation. No deletion authorized.
+
+## S0-002-C confirmations (2026-11-30)
+- ADR-012 ACCEPTED (owner infrastructure input): dedicated expandable NMS server, no existing NMS database. New isolated schema; no data migration expected. Provisioning and backup/restore still gated. No installation or resize permission implied.
+- ADR-013 PROPOSED: use 4 vCPU, 8 GiB RAM, 80 GiB SSD for initial production planning within prior sizing range; no claim of validated minimum. Preserve constrained pilot profile until actual resources change.
+- ADR-014 PROPOSED: independent OLT asset identities and shared compatible model/firmware driver profiles. Four physical units reported; suggested identifiers in OLT_INVENTORY.md are not actual hostnames.

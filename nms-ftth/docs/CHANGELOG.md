@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.0-dev — 2026-11-30 — S0-002-C (partial)
+- Record owner dedicated/expandable host, fresh database plan, four physical OLT units; distinguish proposed identifiers from verified device identities.
+- Narrow remaining infrastructure gates; retain current resource audit and no production changes.
+- Synchronize checkpoint and documentation tests; no runtime files or dependencies added.
+
 ## v0.1.0-dev — 2026-11-30 — S0-002-B
 - Record owner Ubuntu audit; correct CPU assumption, document RAM/storage and port conflict.
 - Propose bounded pilot sizing and historical retention; add read-only follow-up commands and unresolved gates.

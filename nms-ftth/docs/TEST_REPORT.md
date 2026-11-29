@@ -27,3 +27,9 @@ No production target contacted. Ubuntu owner audit, MikroTik REST, SNMP v3 authe
 Source: clone of delivered S0-002-A Git bundle; tests in isolated Linux workspace, not owner server. Owner audit timestamp 2026-11-29T18:15:59Z recorded as supplied evidence, not developer-executed test. `bash -n scripts/environment-audit.sh`: exit 0. `python3 -m unittest discover -s tests -v`: 11/11 PASS (0.591 s); previous OLT inventory and bootstrap checks retained, checkpoint assertions advanced, two new tests verify owner server evidence and illustrative service budget/optical row calculations. `git diff --check`: exit 0. No failures observed. No new executable runtime code.
 
 Not run: follow-up commands on owner server, virtualization/cgroup verification, port owner, existing DB, MikroTik, OLT/SNMP, Compose/runtime, memory/CPU/IO/load/security testing. Capacity figures are proposals, not measurements of NMS. No packages or production configurations changed.
+
+## S0-002-C (partial) — 2026-11-30
+
+Source: clone of delivered S0-002-B bundle at 118324fc3fd7319b31e1ebf03445bb569296857f. Executed in isolated Linux workspace. `bash -n scripts/environment-audit.sh`: exit 0. `python3 -m unittest discover -s tests -v`: 13/13 PASS (0.600 s). Previous 11 checks retained; two new checks verify owner infrastructure confirmations and physical OLT counts, including distinction between proposed identifiers and actual hostnames. `git diff --check`: exit 0. No failures observed. No runtime code or dependencies added.
+
+Not run: owner host follow-up, effective cgroups, filesystem/port ownership, DB provisioning and backup/restore, CCR2004 REST, per-unit OLT firmware/ONU/PON verification, SNMP, application runtime and load/security tests. Owner statements are inventory inputs, not independent tests. No package installation, resource resize, or production configuration changes. S0-002 remains IN_PROGRESS.

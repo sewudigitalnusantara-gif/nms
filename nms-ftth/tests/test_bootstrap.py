@@ -63,6 +63,23 @@ class BootstrapTests(unittest.TestCase):
             low, high = (monthly * size / (1024 ** 3) for size in (128, 256))
             self.assertIn(f'| {count} | {daily} | {monthly} | {low:.2f}–{high:.2f} |', evidence)
 
+    def test_owner_infrastructure_confirmation_preserved(self):
+        capacity = (ROOT / 'docs' / 'CAPACITY_ASSESSMENT.md').read_text()
+        for row in ('| Server purpose | Dedicated NMS |', '| Resource expandable | Yes |',
+                    '| Existing NMS database | None |',
+                    '| Physical OLT units | 4 (HSGQ 1, HIOSO 2, Fujitomo 1) |'):
+            self.assertIn(row, capacity)
+        self.assertIn('No allocation changed', capacity)
+
+    def test_physical_olt_unit_counts(self):
+        inventory = (ROOT / 'docs' / 'OLT_INVENTORY.md').read_text()
+        counts = {'HSGQ': ('HSGQ-E04I', 1), 'HIOSO': ('HA7304V', 2),
+                  'Fujitomo': ('E08L3', 1)}
+        for vendor, (model, count) in counts.items():
+            self.assertIn(f'| {vendor} | {model} | {count} |', inventory)
+        self.assertIn(f'| Total | 3 models | {sum(c for _, c in counts.values())} |', inventory)
+        self.assertIn('not actual hostnames', inventory)
+
     def test_module_reservations(self):
         actual = {p.name for p in (ROOT / 'app' / 'Modules').iterdir() if p.is_dir()}
         self.assertEqual(actual, set(MODULES))

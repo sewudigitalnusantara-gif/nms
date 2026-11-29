@@ -1,4 +1,4 @@
-# File manifest — S0-002-B
+# File manifest — S0-002-C
 
 All paths relative to repository root.
 

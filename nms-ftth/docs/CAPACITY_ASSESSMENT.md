@@ -60,8 +60,19 @@ If per-customer traffic is sampled every 15 seconds (not baseline requirement fo
 
 ## Compatibility and gates
 
-Docker documentation lists Jammy 22.04 amd64 as supported; Ubuntu standard security maintenance ends around May 2027 (plan supported OS lifecycle before production). Proxmox documentation recommends a QEMU VM for orchestration and strong isolation. No upgrade, privileged LXC, nesting change, AppArmor disable, package install or firewall changes authorized. Confirm virtualization/cgroup/storage and existing service owner first. Separate DB schema and credentials only after DB inventory. Revalidate exact package compatibility and lockfiles in S0-003/004.
+Docker documentation lists Jammy 22.04 amd64 as supported; Ubuntu standard security maintenance ends around May 2027 (plan supported OS lifecycle before production). Proxmox documentation recommends a QEMU VM for orchestration and strong isolation. No upgrade, privileged LXC, nesting change, AppArmor disable, package install or firewall changes authorized. Confirm virtualization/cgroup/storage and existing service owner first. Owner confirms no existing database for NMS in batch C; plan a new isolated schema and credentials, still verify target services and connection before provisioning. Revalidate exact package compatibility and lockfiles in S0-003/004.
 
 References checked 2026-11-30: https://docs.docker.com/engine/install/ubuntu/ ; https://ubuntu.com/about/release-cycle ; https://github.com/proxmox/pve-docs/blob/master/pve-faq.adoc ; https://github.com/proxmox/pve-docs/blob/master/pct.adoc .
 
-Remaining: CCR2004 summary, existing DB (local/remote) and backup ownership, physical OLT counts and ONU counts, virtual environment and cgroup limits, current port owner, available management paths. SNMP/REST live validation only with separate permission and appropriate credentials. See ENVIRONMENT_AUDIT.md. S0-002 remains IN_PROGRESS.
+Remaining: CCR2004 summary, backup ownership, ONU counts, virtual environment and cgroup limits, current port owner, available management paths. SNMP/REST live validation only with separate permission and appropriate credentials. See ENVIRONMENT_AUDIT.md. S0-002 remains IN_PROGRESS.
+
+## S0-002-C owner confirmation (2026-11-30)
+
+| Field | Owner report |
+|---|---|
+| Server purpose | Dedicated NMS |
+| Resource expandable | Yes |
+| Existing NMS database | None |
+| Physical OLT units | 4 (HSGQ 1, HIOSO 2, Fujitomo 1) |
+
+Proposed 400-customer production target within previous range: 4 vCPU, 8 GiB RAM, 80 GiB SSD, off-host backup. No allocation changed and no approval to resize inferred. Existing 3 CPU/4.41 GiB/19.52 GiB audit remains latest actual evidence. Dedicated purpose does not establish ownership of existing TCP 80 or eliminate service conflicts. New MariaDB 11.4 LTS remains the baseline proposal, isolated `nms_ftth` schema; no database provisioned and no backup policy confirmed.

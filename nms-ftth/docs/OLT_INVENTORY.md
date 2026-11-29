@@ -1,12 +1,23 @@
 # OLT inventory — S0-002-A
 
-Updated: 2026-11-30. Source: owner-provided inventory in conversation. Three model/firmware combinations reported; physical unit counts, connectivity and installed firmware have not been independently checked. No device connection or configuration change was made.
+Updated: 2026-11-30. Source: owner-provided inventory in conversation. Three model/firmware combinations reported; physical unit counts now reported in S0-002-C; connectivity and installed firmware per unit have not been independently checked. No device connection or configuration change was made.
 
 | Vendor | Model | Firmware (owner report) | PON | SNMP (owner report) | SNMP runtime validation |
 |---|---|---|---|---|---|
 | HSGQ | HSGQ-E04I | HSGQ-E04I_I_V3.2.5C_Rel | EPON | v3 | UNVERIFIED |
 | HIOSO | HA7304V | V1.1.22 | EPON | Unknown | UNVERIFIED |
 | Fujitomo | E08L3 | V1.03.B16 | EPON | Unknown | UNVERIFIED |
+
+## Physical inventory — S0-002-C (owner report, 2026-11-30)
+
+| Vendor | Model | Units |
+|---|---|---:|
+| HSGQ | HSGQ-E04I | 1 |
+| HIOSO | HA7304V | 2 |
+| Fujitomo | E08L3 | 1 |
+| Total | 3 models | 4 |
+
+Proposed internal identifiers, not actual hostnames or verified asset identities: `OLT-HSGQ-01`, `OLT-HIOSO-01`, `OLT-HIOSO-02`, `OLT-FUJITOMO-01`. Separate asset IDs and connection configuration per physical unit, share driver family only where compatible. Verify firmware and capabilities per unit, especially both HIOSO. Do not infer total PON count or ONU distribution from model names, nominal capacity or subscriber count. No devices registered in database yet.
 
 ## External evidence and limitations
 - HIOSO HA7304V official product page: https://en.hioso.com/Products_detail_1/61.html — documents four EPON ports, nominal 256 ONU capacity and SNMP/web/CLI management. SNMP version and installed firmware behavior remain unverified. Capacity is not actual occupancy or usable bandwidth.
@@ -29,4 +40,4 @@ Use existing authorized management GUI, without Save/Apply/Enable/Upgrade. For e
 A later approved pilot should query one device using its existing authorized read-only credentials, verified standard/vendor MIB definitions, bounded requests, low concurrency, timeouts and backoff. Compare identity, port indexing, ONU identifiers, units/scaling, sentinel values and alarm semantics against the local GUI. Stop on abnormal device load or errors; failed collection yields UNKNOWN, not mass OFFLINE. No live polling in this batch.
 
 ## Remaining S0-002 acceptance
-Ubuntu audit, CCR2004 sanitized resource/REST service summary, physical OLT counts and ONU distribution, management path and existing DB summary remain pending. Actual driver integration/testing is Sprint 3, not S0-002. Capacity assessment incomplete; do not mark task DONE yet.
+Ubuntu audit recorded in batch B; physical counts and absence of an existing NMS DB reported in batch C. CCR2004 sanitized resource/REST service summary, ONU distribution, per-unit firmware and management path remain pending. Actual driver integration/testing is Sprint 3, not S0-002. Capacity assessment incomplete; do not mark task DONE yet.
