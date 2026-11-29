@@ -1,0 +1,26 @@
+# Architecture decisions
+
+Tanggal: 2026-11-29. ACCEPTED = explicit owner requirement; PROPOSED = implementation choice pending validation, not a change to owner stack.
+
+| ID | Status | Decision / rationale |
+|---|---|---|
+| ADR-001 | ACCEPTED | Modular monolith Laravel/Vue/Inertia; avoid microservices; small team maintainability. |
+| ADR-002 | ACCEPTED | Read-only first, no production writes without approval, separate credentials. |
+| ADR-003 | PROPOSED | Laravel 13.x + PHP 8.4.x, Vue 3 + Inertia 3 + Tailwind 4; TS 5.x candidate, use official Vue starter kit version constraints if compatible. Node 24 LTS, Composer 2, npm. |
+| ADR-004 | PROPOSED | MariaDB 11.4 LTS (supported series), Redis 8.10.x candidate, Reverb resolved with Laravel, Nginx stable, Supervisor, Compose v2, PHPUnit + Vitest candidates. Review Redis licensing and support; versions of all packages/images resolved/pinned in S0-003/004. |
+| ADR-005 | ACCEPTED | Current state and history separate, UTC persistence and Asia/Jakarta display; failed observation != customer offline. |
+| ADR-006 | ACCEPTED | Remote console isolated with server-selected active IP, egress enforcement, session revoke and initial concurrency 1. |
+| ADR-007 | PROPOSED | Git branch main, app version v0.1.0-dev, draft config safe disabled, no Laravel scaffold until audit. ZIP snapshot + Git bundle for transfer. |
+| ADR-008 | PROPOSED | Bootstrap audit/test tools Bash + Python unittest only; not runtime application dependencies. No installation on ISP host in S0-001. |
+
+## Version verification references (2026-11-29)
+- Laravel 13 releases (PHP >=8.3): https://laravel.com/framework/docs/13.x/releases
+- Laravel Vue starter kit (Vue 3, Inertia 3, TS, Tailwind): https://laravel.com/framework/docs/13.x/starter-kits and https://laravel.com/starter-kits
+- PHP support: https://www.php.net/supported-versions.php
+- Node 24 LTS: https://nodejs.org/en/about/previous-releases and https://nodejs.org/en/blog/release/v24.11.0
+- MariaDB maintained releases: https://mariadb.org/mariadb-server-12-3-11-8-11-4-and-10-11-q4-2026-maintenance-releases/
+- Redis releases: https://redis.io/docs/latest/operate/oss_and_stack/stack-with-enterprise/release-notes/redisce/ and https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/
+- Reverb: https://laravel.com/framework/docs/13.x/broadcasting
+- RouterOS release: https://mikrotik.com/download/changelogs?channelFilter=&versionFilter=7.24 ; REST docs: https://help.mikrotik.com/docs/spaces/ROS/pages/47579162/REST%2BAPI ; permissions: https://help.mikrotik.com/docs/spaces/ROS/pages/8978504/User
+
+These references verify framework/version families and documented capabilities, not target hardware compatibility or a fully resolved dependency graph. No composer.lock/package-lock/image digests yet. No router upgrade recommendation or authorization.
