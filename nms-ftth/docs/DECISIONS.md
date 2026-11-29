@@ -24,3 +24,8 @@ Tanggal: 2026-11-29. ACCEPTED = explicit owner requirement; PROPOSED = implement
 - RouterOS release: https://mikrotik.com/download/changelogs?channelFilter=&versionFilter=7.24 ; REST docs: https://help.mikrotik.com/docs/spaces/ROS/pages/47579162/REST%2BAPI ; permissions: https://help.mikrotik.com/docs/spaces/ROS/pages/8978504/User
 
 These references verify framework/version families and documented capabilities, not target hardware compatibility or a fully resolved dependency graph. No composer.lock/package-lock/image digests yet. No router upgrade recommendation or authorization.
+
+## S0-002-B proposals (2026-11-30)
+- ADR-009 PROPOSED: bounded pilot envelope, one worker/scheduler initially, remote console disabled; use CAPACITY_ASSESSMENT.md for assumptions and measured acceptance gates. No stack change.
+- ADR-010 PROPOSED: loopback development HTTP 8080 if free; preserve existing port 80. Prefer QEMU VM if virtualization and isolation review warrants it; do not alter container privileges.
+- ADR-011 PROPOSED: optical raw 7 days and hourly rollups 30 days for constrained pilot; verify size and recovery needs before implementation. No deletion authorized.

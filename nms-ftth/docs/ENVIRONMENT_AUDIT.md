@@ -1,7 +1,7 @@
 # Environment audit (S0-002 input)
 
 ## Known / pending
-Known by owner: Ubuntu host, same LAN with CCR2004, 400 active customers, PPP Secret, OLT vendors HSGQ/HIOSO/Fujitomo. CPU 4 core and Huawei modem are assumptions. Pending: Ubuntu release, kernel/arch, actual CPU/RAM/disk/filesystem usage, installed runtimes and Compose, listening ports/services, existing DB/version/schema/backup policy, management routing/firewall/VLAN, router actual version/health/REST HTTPS status and cert trust, OLT exact model/firmware/PON type/MIB/SNMP/SSH support, ONU models/count, PPPoE IP pools and overlap, ODP mapping availability, syslog/event capabilities, Telegram and domain/TLS requirements. Do not send IPs/credentials/customer identifiers in chat.
+Known by owner: Ubuntu host, same LAN with CCR2004, 400 active customers, PPP Secret, OLT vendors HSGQ/HIOSO/Fujitomo. CPU 4 core and Huawei modem are assumptions. Pending: Ubuntu release, kernel/arch, actual CPU/RAM/disk/filesystem usage, installed runtimes and Compose, listening ports/services, existing DB/version/schema/backup policy, management routing/firewall/VLAN, router actual version/health/REST HTTPS status and cert trust, OLT physical unit/port counts, MIB/SNMP/SSH live validation (model/firmware/PON identified by owner; see OLT_INVENTORY.md), ONU models/count, PPPoE IP pools and overlap, ODP mapping availability, syslog/event capabilities, Telegram and domain/TLS requirements. Do not send IPs/credentials/customer identifiers in chat.
 
 ## Local Ubuntu audit
 Run `bash scripts/environment-audit.sh` as a non-root user. Script uses local system information, does not open a network connection, inspect environment variables, dump processes or configuration, or change system state. It reports port/protocol/state without addresses; output still review before sharing. Missing tools are reported as unavailable; an unsuccessful command is not a failed server. No package install or sudo needed. Optional administrator inspection of DB metadata and network routes is a separate approved local task; share summarized results only, never credentials or full config.
@@ -18,4 +18,23 @@ In existing authorized RouterOS terminal, run individually (no new login account
 Review locally and share only OS version, board model, CPU/memory/storage summaries, HTTPS service enabled/disabled and port if relevant, and counts. Routerboard output may contain serial; service output may contain management addresses/certificate names; redact. No `export`, `/ppp secret print` without count-only, credential data or full log dumps. If a command is unsupported stop that command and record it; do not change device. REST requires running HTTPS service and trusted certificate; do not enable it here. No direct REST call until an approved dedicated read-only account and allowed source IP, TLS and endpoint fields are verified. Built-in read group may include rights beyond intended; design custom least-privilege policy in later task.
 
 ## OLT / modem
-Inventory model, firmware, GPON/EPON, management protocols, vendor MIB source, ONU/ONT model, device count, existing management path via local labels or already authorized GUI. No SNMP walk/SSH command guessed. No scan, reset or reprovision. Record unknown as UNVERIFIED. ODP mapping is a field inventory task.
+See OLT_INVENTORY.md for reported models, firmware and EPON technology. Inventory remaining physical unit counts, management protocols, vendor MIB source, ONU/ONT model, device count, existing management path via local labels or already authorized GUI. No SNMP walk/SSH command guessed. No scan, reset or reprovision. Record unknown as UNVERIFIED. ODP mapping is a field inventory task.
+
+## S0-002-B follow-up (local read-only)
+Run on the Ubuntu guest, not the Proxmox host. No sudo necessary for most commands; current authorized root may inspect process names without sharing IDs or addresses. No file is changed.
+```bash
+systemd-detect-virt || true
+stat -fc %T /sys/fs/cgroup
+for f in cpu.max memory.max memory.swap.max memory.current; do
+  if [ -r "/sys/fs/cgroup/$f" ]; then printf '%s: ' "$f"; cat "/sys/fs/cgroup/$f"; fi
+done
+for f in /sys/fs/cgroup/cpu/cpu.cfs_quota_us /sys/fs/cgroup/cpu/cpu.cfs_period_us /sys/fs/cgroup/memory/memory.limit_in_bytes; do
+  if [ -r "$f" ]; then printf '%s: ' "${f##*/}"; cat "$f"; fi
+done
+findmnt -n -o FSTYPE --target /
+for port in 80 443 8080; do
+  printf '\nTCP port %s (process names only):\n' "$port"
+  ss -H -ltnp "sport = :$port" | grep -oE '"[^"]+"' | sort -u || true
+done
+```
+Empty process-name output is not proof of free port (permissions/process metadata may be missing). Check locally with `ss -ltnp` if needed, share only port and process name, no addresses/PIDs. A missing cgroup path means unavailable, not unlimited; report `max` if explicitly returned. Ask owner whether this is dedicated or shared, whether any local/remote database exists, and whether storage is expandable. No installation or service restart.

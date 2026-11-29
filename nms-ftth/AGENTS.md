@@ -1,7 +1,7 @@
 # AGENTS.md — NMS FTTH
 
 ## Otoritas dan alur kerja
-1. Baca source code dan migration aktual, lalu `docs/PROJECT_SPEC.md`, keputusan yang disetujui di `docs/DECISIONS.md`, `docs/PROJECT_STATE.md`, `docs/HANDOVER.md`, `docs/TASKS.md`, dan `docs/ROADMAP.md`. Riwayat chat hanya tambahan. Identifikasi konflik sebelum perubahan.
+1. Baca source code dan migration aktual, lalu `MASTER_PROMPT.md`, `docs/PROJECT_SPEC.md`, keputusan yang disetujui di `docs/DECISIONS.md`, `docs/PROJECT_STATE.md`, `docs/HANDOVER.md`, `docs/TASKS.md`, dan `docs/ROADMAP.md`. Riwayat chat hanya tambahan. Identifikasi konflik sebelum perubahan.
 2. Gunakan bahasa Indonesia untuk komunikasi/dokumentasi; English untuk identifier, class, function, namespace, database dan API. Gunakan Laravel, Vue 3, Inertia, PHP, TypeScript, Tailwind, MariaDB/MySQL, Redis, Reverb, Nginx, Supervisor/systemd, Docker Compose dan Git. Modular monolith; perubahan stack/kontrak/schema/folder memerlukan alasan dan persetujuan.
 3. Satu sprint/task/batch kecil; selesaikan satu file utuh sebelum berikutnya. Berikan path, file lengkap untuk file baru atau patch terhadap versi aktual. Jangan memakai placeholder implementasi, mengulang modul selesai, atau menimpa tanpa inspeksi dependency. Perbaiki akar masalah secara lokal.
 4. Pisahkan controller, service, adapter, policy, validation, DTO jika diperlukan; gunakan dependency injection dan transaksi. Business logic bukan di UI/controller. Test critical behavior, failure, authorization, concurrency dan idempotency. Gunakan PSR-12, typed PHP dan TypeScript strict sebagai target; ikuti formatter repo aktual.

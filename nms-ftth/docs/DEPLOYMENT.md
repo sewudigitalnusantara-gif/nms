@@ -9,3 +9,5 @@ S0-001 is a repository snapshot only. Do not install it on live host as a runnin
 4. Production after Sprint 7 tests and owner approval, with versioned backup, restore drill and rollback plan. Before critical change record previous image/config/schema, backup and recovery procedure. Avoid destructive migrations; rollback app version only if schema compatible; otherwise planned DB restore with downtime/data loss assessment.
 
 S0-001 rollback: no production changes; leave snapshot unused or remove a local copy after preserving desired files. No service restart or DB action required.
+
+S0-002-B: see CAPACITY_ASSESSMENT.md. Do not use existing TCP 80 or install Docker until virtualization, cgroup limits, service ownership, DB separation and owner approval are resolved. Proposed loopback 8080 only if free. Remote browser stays disabled. Plan supported OS lifecycle and off-host backups.

@@ -1,9 +1,10 @@
-# File manifest — S0-001
+# File manifest — S0-002-B
 
 All paths relative to repository root.
 
 | Path | Purpose |
 |---|---|
+| MASTER_PROMPT.md | Master V1.0 entry point and operational addendum (not verbatim original) |
 | AGENTS.md | Engineering rules |
 | README.md | Entry, audit/test instructions |
 | .env.example | Inactive draft settings |
@@ -23,6 +24,8 @@ All paths relative to repository root.
 | docs/TEST_REPORT.md | Actual tests |
 | docs/DEPLOYMENT.md | Deployment gates |
 | docs/ENVIRONMENT_AUDIT.md | Safe audit runbook |
+| docs/CAPACITY_ASSESSMENT.md | Owner server audit and preliminary resource/retention model |
+| docs/OLT_INVENTORY.md | Owner inventory, evidence and compatibility gaps |
 | scripts/environment-audit.sh | Read-only local audit |
 | tests/test_bootstrap.py | Python unittest bootstrap checks |
 | app/Modules/{Customer,PPPoE,MikroTik,OLT,Topology,Monitoring,Outage,RemoteConsole,Notification,Ticketing,NetworkMap,System}/.gitkeep | 12 reserved modules, no implementation |

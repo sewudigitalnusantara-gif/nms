@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.0-dev — 2026-11-30 — S0-002-B
+- Record owner Ubuntu audit; correct CPU assumption, document RAM/storage and port conflict.
+- Propose bounded pilot sizing and historical retention; add read-only follow-up commands and unresolved gates.
+- Update checkpoint/tests without runtime, schema, device or deployment changes.
+
+## v0.1.0-dev — 2026-11-30 — S0-002-A
+- Record three owner-reported EPON OLT model/firmware combinations and distinguish external documentation from runtime evidence.
+- Add MASTER_PROMPT.md as repository entry point (not original verbatim), synchronize project docs and acceptance checks.
+- No driver, migration, dependency or production changes; environment/capacity assessment remains in progress.
+
 ## v0.1.0-dev — 2026-11-29 — S0-001
 - Initialize repository structure, master specification, engineering rules, architecture, conceptual data model, draft API contract and roadmap.
 - Add draft environment template, secret exclusions, safe local environment audit and bootstrap tests.
