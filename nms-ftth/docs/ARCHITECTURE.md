@@ -1,4 +1,4 @@
-# Architecture — rancangan, belum implemented
+# Architecture — target design, scaffold source added
 
 ```mermaid
 flowchart LR
@@ -39,3 +39,6 @@ Directories currently only reservations; no PHP classes. Prefer framework-native
 
 ## Deployment boundaries
 One host initially only if audit supports capacity; Nginx, PHP app, scheduler, workers, Reverb, DB, Redis as Compose services; no DB/Redis/VNC public port; reverse proxy HTTPS. Remote gateway separated via network namespace/container, unprivileged, per-session egress allowlist and kill on reassignment. Route enforcement independent of browser. If modem IP overlaps management/internal ranges, deny unless isolation and explicit safe exception validated. Credentials isolated and encrypted; TLS verification on; SNMPv3 preferred when supported. Do not expose raw syslog/events publicly; authenticated/allowlisted ingestion as capabilities allow. Write access disabled initially. Backpressure, distributed locks per device/collector, bounded concurrency, retries with jitter, metrics and stale state. No performance claim until measured. Storage retention and polling impact to be measured at 400 then staged 1k/2.5k/5k customers (proposed test gates).
+
+## S0-003-A implementation boundary
+Laravel entry points and Inertia middleware added; System module owns the development-only FoundationController. Vue page renders actual phase/configuration only, no fake monitoring. No collectors or scheduled jobs. Runtime remains unverified; Docker and storage services later.

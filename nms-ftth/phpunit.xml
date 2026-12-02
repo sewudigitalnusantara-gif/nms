@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true">
+    <testsuites><testsuite name="Feature"><directory>tests/Feature</directory></testsuite></testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_NAME" value="NMS FTTH" force="true"/>
+        <!-- Public, deterministic test-only key; never use for deployment. -->
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" force="true"/>
+        <env name="APP_DEBUG" value="false" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="BROADCAST_CONNECTION" value="null" force="true"/>
+        <env name="NMS_DEVICE_INTEGRATION_ENABLED" value="false" force="true"/>
+        <env name="NMS_DEVICE_WRITE_ENABLED" value="false" force="true"/>
+        <env name="NMS_REMOTE_CONSOLE_ENABLED" value="false" force="true"/>
+        <env name="NMS_DEMO_MODE" value="false" force="true"/>
+        <env name="NMS_MOCK_DRIVER_ENABLED" value="false" force="true"/>
+        <env name="INERTIA_SSR_ENABLED" value="false" force="true"/>
+        <env name="INERTIA_DEVTOOLS_ENABLED" value="false" force="true"/>
+    </php>
+</phpunit>

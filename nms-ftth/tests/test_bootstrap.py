@@ -4,7 +4,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = "PROJECT_SPEC ARCHITECTURE DATABASE API_CONTRACT ROADMAP PROJECT_STATE TASKS FILE_MANIFEST CHANGELOG DECISIONS HANDOVER KNOWN_ISSUES TEST_REPORT DEPLOYMENT ENVIRONMENT_AUDIT OLT_INVENTORY CAPACITY_ASSESSMENT".split()
+DOCS = "PROJECT_SPEC ARCHITECTURE DATABASE API_CONTRACT ROADMAP PROJECT_STATE TASKS FILE_MANIFEST CHANGELOG DECISIONS HANDOVER KNOWN_ISSUES TEST_REPORT DEPLOYMENT ENVIRONMENT_AUDIT OLT_INVENTORY CAPACITY_ASSESSMENT VM_DEPLOYMENT_RUNBOOK".split()
 MODULES = "Customer PPPoE MikroTik OLT Topology Monitoring Outage RemoteConsole Notification Ticketing NetworkMap System".split()
 
 
@@ -32,7 +32,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn('| S0-002 | IN_PROGRESS |', tasks)
         for name in ('PROJECT_STATE', 'HANDOVER'):
             text = (ROOT / 'docs' / f'{name}.md').read_text()
-            self.assertIn('S0-002-C', text)
+            self.assertIn('S0-002-G', text)
             self.assertIn('CAPACITY_ASSESSMENT.md', text)
             self.assertIn('OLT_INVENTORY.md', text)
 
@@ -79,6 +79,87 @@ class BootstrapTests(unittest.TestCase):
             self.assertIn(f'| {vendor} | {model} | {count} |', inventory)
         self.assertIn(f'| Total | 3 models | {sum(c for _, c in counts.values())} |', inventory)
         self.assertIn('not actual hostnames', inventory)
+
+    def test_host_verification_evidence(self):
+        capacity = (ROOT / 'docs' / 'CAPACITY_ASSESSMENT.md').read_text()
+        for row in ('| Cgroup filesystem | cgroup2fs |', '| cpu.max | max 100000 |',
+                    '| memory.max | max |', '| memory.swap.max | max |',
+                    '| memory.current (bytes) | 790786048 |', '| Root filesystem | ext4 |',
+                    '| TCP 80 | apache2 listener on wildcard address |',
+                    '| TCP 443 | No listener observed |', '| TCP 8080 | No listener observed |',
+                    '| Virtualization | Not supplied |'):
+            self.assertIn(row, capacity)
+        self.assertIn(f'{790786048 / 1024**2:.2f} MiB', capacity)
+        self.assertIn('ancestor limits', capacity)
+
+    def test_deployment_preserves_existing_services(self):
+        deployment = (ROOT / 'docs' / 'DEPLOYMENT.md').read_text()
+        for statement in ('preserve Apache2 TCP 80', '127.0.0.1:8080',
+                          'must not be published', 'outside served paths',
+                          'Docker feasibility still gated'):
+            self.assertIn(statement, deployment)
+        issues = (ROOT / 'docs' / 'KNOWN_ISSUES.md').read_text()
+        self.assertIn('| KI-014 | High | OPEN |', issues)
+
+    def test_virtualization_and_affinity_evidence(self):
+        capacity = (ROOT / 'docs' / 'CAPACITY_ASSESSMENT.md').read_text()
+        for row in ('| Virtualization | lxc |', '| Cpus_allowed_list | 0-2 |',
+                    '| Mems_allowed_list | 0 |', '| Apache main DocumentRoot | /var/www/html |',
+                    '| Repository path | /var/www/html/nms-ftth |'):
+            self.assertIn(row, capacity)
+        self.assertIn('No HTTP requests made', capacity)
+
+    def test_vm_decision_and_exposure_gate(self):
+        decisions = (ROOT / 'docs' / 'DECISIONS.md').read_text()
+        deployment = (ROOT / 'docs' / 'DEPLOYMENT.md').read_text()
+        self.assertIn('ADR-016 ACCEPTED', decisions)
+        self.assertIn('QEMU/KVM VM', decisions)
+        self.assertIn('Actual HTTP exposure not tested', deployment)
+        self.assertIn('No relocation command executed', deployment)
+        self.assertIn('owner approval', deployment)
+
+    def test_vm_runbook_planning_only(self):
+        runbook = (ROOT / 'docs' / 'VM_DEPLOYMENT_RUNBOOK.md').read_text()
+        for text in ('PLANNING ONLY', 'Ubuntu Server 24.04 LTS amd64',
+                     '4 vCPU', '8192 MiB', '80 GiB', '/opt/nms-ftth',
+                     'requires separate approval', 'NOT RUN', 'Unassigned'):
+            self.assertIn(text, runbook)
+        self.assertIn('No provisioning, installation, production or host configuration changes authorized', runbook)
+
+    def test_vm_runbook_isolation_and_rollback(self):
+        runbook = (ROOT / 'docs' / 'VM_DEPLOYMENT_RUNBOOK.md').read_text()
+        for text in ('Loopback 127.0.0.1 only', 'no host port publish',
+                     'Disabled until actual endpoint', 'No arbitrary diagnostic/remote targets',
+                     'VM snapshots alone are not independent backups',
+                     'Do not delete VM/disks or volumes automatically',
+                     'No rollback currently required'):
+            self.assertIn(text, runbook)
+        self.assertIn('S0-002-G', (ROOT / 'docs' / 'TASKS.md').read_text())
+
+    def test_proxmox_owner_report_and_sizing(self):
+        capacity = (ROOT / 'docs' / 'CAPACITY_ASSESSMENT.md').read_text()
+        for row in ('| PVE version | 9.1.1 |', '| CPU model | Unknown |',
+                    '| Host logical CPUs | 8 |', '| Host CPU utilization (%) | 1 |',
+                    '| Host RAM total (GiB) | 16 |', '| Host RAM used (GiB) | 4 |',
+                    '| Storage backend reported | LVM |', '| Storage total reported | 1 TB |',
+                    '| Storage available reported | 900 GB |',
+                    '| Off-host backup reported | Proxmox Backup Server |'):
+            self.assertIn(row, capacity)
+        self.assertIn(f'16 - 4 - 8 = {16-4-8} GiB', capacity)
+        disk = 80 * 1024**3 / 10**9
+        self.assertIn(f'80 GiB = {disk:.2f} GB', capacity)
+        self.assertIn(f'= {900-disk:.2f} GB', capacity)
+        self.assertIn('layak bersyarat', capacity)
+
+    def test_proxmox_preflight_and_authorization_gate(self):
+        runbook = (ROOT / 'docs' / 'VM_DEPLOYMENT_RUNBOOK.md').read_text()
+        for text in ('CONDITIONAL, not PASS', 'lvm versus lvmthin',
+                     'representative busy-period utilization', 'PBS reachable',
+                     'Actual backup and isolated restore remain NOT RUN',
+                     'explicit permission for new VM provisioning', 'No LXC changes'):
+            self.assertIn(text, runbook)
+        self.assertIn('ADR-016 ACCEPTED', (ROOT / 'docs' / 'DECISIONS.md').read_text())
+        self.assertIn('S0-002 IN_PROGRESS', (ROOT / 'docs' / 'HANDOVER.md').read_text())
 
     def test_module_reservations(self):
         actual = {p.name for p in (ROOT / 'app' / 'Modules').iterdir() if p.is_dir()}
